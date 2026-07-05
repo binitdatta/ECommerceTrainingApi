@@ -1,0 +1,92 @@
+@host = http://localhost:5080
+
+### Root metadata
+GET {{host}}/
+Accept: application/json
+
+### Health
+GET {{host}}/health
+
+### Products: filter, sort, paginate
+GET {{host}}/api/v1/products?search=desk&sort=price-desc&page=1&pageSize=10
+Accept: application/json
+
+### Product by ID
+GET {{host}}/api/v1/products/1
+Accept: application/json
+
+### Create category
+POST {{host}}/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "Travel",
+  "description": "Products for business and leisure travel"
+}
+
+### Create product with many-to-many category assignments
+POST {{host}}/api/v1/products
+Content-Type: application/json
+
+{
+  "sku": "TRV-BAG-001",
+  "name": "Compact Travel Backpack",
+  "description": "Carry-on friendly backpack",
+  "price": 74.99,
+  "stockQuantity": 15,
+  "isActive": true,
+  "categoryIds": [2, 3]
+}
+
+### Create customer
+POST {{host}}/api/v1/customers
+Content-Type: application/json
+
+{
+  "firstName": "Mia",
+  "lastName": "Davis",
+  "email": "mia.davis@example.com",
+  "phone": "+1-555-0100"
+}
+
+### Add address to customer
+POST {{host}}/api/v1/customers/2/addresses
+Content-Type: application/json
+
+{
+  "label": "Office",
+  "line1": "200 Market Street",
+  "city": "Chicago",
+  "stateOrProvince": "IL",
+  "postalCode": "60601",
+  "countryCode": "US",
+  "isDefault": true
+}
+
+### Create order
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "items": [
+    { "productId": 2, "quantity": 1 },
+    { "productId": 4, "quantity": 2 }
+  ]
+}
+
+### Move order from Pending to Paid
+PATCH {{host}}/api/v1/orders/2/status
+Content-Type: application/json
+
+{
+  "status": "Paid"
+}
+
+### Adjust product stock
+PATCH {{host}}/api/v1/products/2/stock
+Content-Type: application/json
+
+{
+  "quantityDelta": 10
+}
